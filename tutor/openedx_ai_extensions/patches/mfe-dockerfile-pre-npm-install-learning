@@ -1,7 +1,4 @@
 ### PRE NPM PATCH LEARNING
-COPY --from=ai-extensions-frontend / /openedx/ai-extensions-frontend
-
-WORKDIR /openedx/ai-extensions-frontend
-RUN npm install && npm run build
-WORKDIR /openedx/app
+# Frontend installed from npm registry in post-npm-install phase to avoid
+# duplicate React from --install-links symlinking the package's node_modules.
 ##
