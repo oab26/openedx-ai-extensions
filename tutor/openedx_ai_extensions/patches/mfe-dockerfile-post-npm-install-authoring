@@ -1,5 +1,8 @@
 ### POST NPM PATCH AUTHORING
 # Copying the plugins is necessary to avoid npm failing due to the "file:plugins/course-apps/*" deps
 COPY --from=authoring-src /plugins /openedx/app/plugins
-RUN npm install --legacy-peer-deps @openedx/openedx-ai-extensions-ui@2.3.2
+# Install from local path WITHOUT --install-links so npm packs the package
+# (respecting files: ["dist/"] in package.json) and dedupes peer dependencies.
+# This avoids the duplicate React bug that --install-links causes.
+RUN npm install --legacy-peer-deps /openedx/ai-extensions-frontend
 ##

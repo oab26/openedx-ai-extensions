@@ -27,23 +27,16 @@ BACKEND_CANDIDATES = [
 ]
 BACKEND_PATH = next((p for p in BACKEND_CANDIDATES if p.exists()), None)
 
-# Makes the UI Slots code available for local install during the build process.
-# Frontend is now installed from the npm registry (see post-npm-install patches),
-# so the frontend build context is no longer required.
-_build_contexts = []
-if BACKEND_PATH:
-    _build_contexts += ["--build-context", f"ai-extensions-backend={str(BACKEND_PATH)}"]
-if FRONTEND_PATH:
-    # Kept for backwards-compat / local dev; the patches no longer reference it
-    _build_contexts += ["--build-context", f"ai-extensions-frontend={str(FRONTEND_PATH)}"]
-if _build_contexts:
-    hooks.Filters.DOCKER_BUILD_COMMAND.add_items(_build_contexts)
+# Makes the UI Slots code available for local install during the build process
+hooks.Filters.DOCKER_BUILD_COMMAND.add_items([
+    "--build-context", f"ai-extensions-frontend={str(FRONTEND_PATH)}",
+    "--build-context", f"ai-extensions-backend={str(BACKEND_PATH)}",
+])
 
 @hooks.Filters.IMAGES_BUILD_MOUNTS.add()
 def _mount_plugin(mounts, path):
     """Mount the sample plugin source code for development."""
-    if BACKEND_PATH:
-        mounts += [("openedx-ai-extensions-backend", "/openedx/openedx-ai-extensions/backend")]
+    mounts += [("openedx-ai-extensions-backend", "/openedx/openedx-ai-extensions/backend")]
     return mounts
 
 ########################

@@ -1,3 +1,7 @@
 ### POST NPM PATCH LEARNING
-RUN npm install --legacy-peer-deps @openedx/openedx-ai-extensions-ui@2.3.2
+# Install from local path WITHOUT --install-links so npm packs the package
+# (respecting files: ["dist/"] in package.json) and dedupes peer dependencies
+# (react, react-dom, @edx/frontend-platform). This avoids the duplicate React
+# bug that --install-links causes by symlinking the package's node_modules.
+RUN npm install --legacy-peer-deps /openedx/ai-extensions-frontend
 ##
